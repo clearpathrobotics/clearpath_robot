@@ -59,7 +59,8 @@ class RobotLaunchGenerator(LaunchGenerator):
 
     def generate_sensors(self) -> None:
         """Generate the per-sensor launch files and the top-level sensors service launch."""
-        sensors_service_launch_writer = LaunchWriter(self.sensors_service_launch_file)
+        sensors_service_launch_writer = LaunchWriter(
+            self.sensors_service_launch_file, launch_enabled=self.sensors_launch_enabled)
         sensors = self.clearpath_config.sensors.get_all_sensors()
 
         for sensor in sensors:
@@ -86,7 +87,8 @@ class RobotLaunchGenerator(LaunchGenerator):
         user-declared ``platform.extras.launch`` entries are appended to a
         separate extras launch file.
         """
-        platform_service_launch_writer = LaunchWriter(self.platform_service_launch_file)
+        platform_service_launch_writer = LaunchWriter(
+            self.platform_service_launch_file, launch_enabled=self.platform_launch_enabled)
         platform_service_launch_writer.add(self.platform_launch_file)
 
         # Per-platform launch composition (MCU, common, and platform-specific components).
@@ -103,7 +105,8 @@ class RobotLaunchGenerator(LaunchGenerator):
 
         os.makedirs(os.path.dirname(self.platform_extras_launch_path), exist_ok=True)
         platform_extras_service_launch_writer = LaunchWriter(
-            self.platform_extras_service_launch_file)
+            self.platform_extras_service_launch_file,
+            launch_enabled=self.platform_launch_enabled)
         platform_extras_service_launch_writer.add(self.platform_extras_launch_file)
 
         for launch in self.clearpath_config.platform.extras.launch:
@@ -132,7 +135,9 @@ class RobotLaunchGenerator(LaunchGenerator):
         `robot.yaml` (default `1.0`) to give vendor drivers time to come
         up before the controllers start.
         """
-        manipulator_service_launch_writer = LaunchWriter(self.manipulators_service_launch_file)
+        manipulator_service_launch_writer = LaunchWriter(
+            self.manipulators_service_launch_file,
+            launch_enabled=self.manipulators_launch_enabled)
         arms = self.clearpath_config.manipulators.get_all_arms()
         for arm in arms:
             try:
