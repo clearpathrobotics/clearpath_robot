@@ -290,6 +290,14 @@ install(PROGRAMS
   DESTINATION lib/${PROJECT_NAME}
 )
 
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(test_lighting_charger test/test_lighting_charger.py
+    ENV LIGHTING_NODE_BINARY=$<TARGET_FILE:${LIGHTING_EXECUTABLE}>
+    TIMEOUT 90
+  )
+endif()
+
 ## EXPORTS
 ament_export_include_directories(
   include
