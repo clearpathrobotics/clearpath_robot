@@ -467,7 +467,8 @@ void Lighting::updateState()
   }
 
   // Charger connected and battery full
-  if (battery_state_msg_.power_supply_status == sensor_msgs::msg::BatteryState::POWER_SUPPLY_STATUS_FULL)
+  if (power_msg_.charger_connected == 1 &&
+      battery_state_msg_.power_supply_status == sensor_msgs::msg::BatteryState::POWER_SUPPLY_STATUS_FULL)
   {
     // Shore power connected
     if (power_msg_.shore_power_connected == 1)
@@ -480,7 +481,8 @@ void Lighting::updateState()
     }
   }
   // Charger connected
-  else if (battery_state_msg_.power_supply_status == sensor_msgs::msg::BatteryState::POWER_SUPPLY_STATUS_CHARGING)
+  else if (power_msg_.charger_connected == 1 &&
+           battery_state_msg_.power_supply_status == sensor_msgs::msg::BatteryState::POWER_SUPPLY_STATUS_CHARGING)
   {
     // Shore power connected
     if (power_msg_.shore_power_connected == 1)
