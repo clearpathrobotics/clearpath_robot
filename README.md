@@ -58,6 +58,9 @@ source install/setup.bash
 
 ## Notes
 
+- Set `system.enable_generation: false` in `robot.yaml` to skip generation and preserve
+  existing files and directories. This also works on a fresh setup: no files are created.
+  Set it to `true` or omit it to generate normally. The flag does not disable robot services.
 - This package assumes it is running on the robot's onboard computer with `/etc/clearpath`
   populated. For a desktop/offboard workflow use `clearpath_desktop`, and for Gazebo use
   `clearpath_simulator`.
