@@ -36,6 +36,23 @@ if [ ! -d "/opt/ros/jazzy/share/clearpath_generator_common" ]; then
   source /home/$USER/colcon_ws/install/setup.bash
 fi
 
+# Skip the whole workflow before sourcing a missing or manually maintained setup.bash.
+generation_status=0
+python3 - <<'PY' || generation_status=$?
+from clearpath_generator_common.common import BaseGenerator, GenerationDisabled
+
+try:
+    BaseGenerator()
+except GenerationDisabled as err:
+    print(err)
+    raise SystemExit(77)
+PY
+case "$generation_status" in
+  0) ;;
+  77) exit 0 ;;  # intentional skip, not a configuration error
+  *) exit "$generation_status" ;;
+esac
+
 # Generate and source setup.bash
 ros2 run clearpath_generator_common generate_bash
 source /etc/clearpath/setup.bash
