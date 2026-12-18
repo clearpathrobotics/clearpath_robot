@@ -37,7 +37,7 @@ from clearpath_config.common.types.exception import (
     UnsupportedMiddlewareException,
     UnsupportedPlatformException,
 )
-from clearpath_generator_common.common import BaseGenerator
+from clearpath_generator_common.common import BaseGenerator, GenerationDisabled
 from clearpath_generator_robot.launch.generator import RobotLaunchGenerator
 
 
@@ -46,6 +46,8 @@ def main():
         setup_path = BaseGenerator.get_args()
         rlg = RobotLaunchGenerator(setup_path)
         rlg.generate()
+    except GenerationDisabled as err:
+        print(err)
     except UnsupportedAccessoryException as err:
         print(f'[ERROR] Unable to generate robot launch: {err}')
     except UnsupportedMiddlewareException as err:
